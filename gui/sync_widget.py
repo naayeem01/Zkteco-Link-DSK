@@ -1,7 +1,8 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QGroupBox,
                              QPushButton, QLabel, QLineEdit, QCheckBox,
                              QSpinBox, QTableWidget, QTableWidgetItem,
-                             QHeaderView, QProgressBar, QMessageBox, QTextEdit)
+                             QHeaderView, QProgressBar, QMessageBox, QTextEdit,
+                             QFormLayout)
 from PyQt5.QtCore import Qt, QTimer
 
 from sync.cloud_sync import CloudSync
