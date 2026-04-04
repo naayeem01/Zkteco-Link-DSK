@@ -1,8 +1,9 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QTableWidget,
                              QTableWidgetItem, QHeaderView, QPushButton,
                              QDialog, QFormLayout, QLineEdit, QSpinBox,
-                             QMessageBox, QGroupBox)
+                             QMessageBox, QGroupBox, QLabel, QDialogButtonBox)
 from PyQt5.QtCore import Qt, QTimer
+from .network_scanner_dialog import NetworkScannerDialog
 
 from database.manager import DatabaseManager
 from workers.device_worker import DeviceWorker
@@ -33,12 +34,14 @@ class DeviceWidget(QWidget):
         # Toolbar
         toolbar = QHBoxLayout()
         self.btn_add = QPushButton("Add Device")
+        self.btn_scan = QPushButton("Scan Network")
         self.btn_edit = QPushButton("Edit")
         self.btn_remove = QPushButton("Remove")
         self.btn_refresh = QPushButton("Refresh")
         self.btn_ping = QPushButton("Ping")
 
         toolbar.addWidget(self.btn_add)
+        toolbar.addWidget(self.btn_scan)
         toolbar.addWidget(self.btn_edit)
         toolbar.addWidget(self.btn_remove)
         toolbar.addWidget(self.btn_refresh)
@@ -63,6 +66,7 @@ class DeviceWidget(QWidget):
 
         # Connect signals
         self.btn_add.clicked.connect(self.add_device)
+        self.btn_scan.clicked.connect(self.scan_network)
         self.btn_edit.clicked.connect(self.edit_device)
         self.btn_remove.clicked.connect(self.remove_device)
         self.btn_refresh.clicked.connect(self.refresh_devices)
@@ -176,6 +180,27 @@ class DeviceWidget(QWidget):
                 self.logger.info(f"Ping sent to {device_id}")
             else:
                 QMessageBox.warning(self, "Ping Failed", f"Could not ping device {device_id}. Is the server running and device connected?")
+
+    def scan_network(self):
+        """Open network scanner dialog"""
+        dialog = NetworkScannerDialog(self)
+        dialog.exec_()
+
+    def add_device_from_scan(self, device_data: dict):
+        """Add a device discovered from network scan"""
+        # Check if device already exists by IP
+        existing = self.db.get_device_by_ip(device_data['ip_address'])
+        if existing:
+            self.logger.info(f"Device {device_data['ip_address']} already exists in database")
+            QMessageBox.information(self, "Device Exists",
+                                  f"Device at {device_data['ip_address']} is already in the database.")
+            return False
+
+        # Add to database
+        self.db.add_device(device_data)
+        self.refresh_devices()
+        self.logger.info(f"Added device from scan: {device_data['device_id']}")
+        return True
 
 
 class DeviceDialog(QDialog):

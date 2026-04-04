@@ -126,6 +126,11 @@ class DatabaseManager(QObject):
         query = "SELECT * FROM devices WHERE device_id = ?"
         return self.execute_query(query, (device_id,), fetch_one=True)
 
+    def get_device_by_ip(self, ip_address: str) -> Optional[Dict]:
+        """Get device by IP address"""
+        query = "SELECT * FROM devices WHERE ip_address = ?"
+        return self.execute_query(query, (ip_address,), fetch_one=True)
+
     def get_all_devices(self) -> List[Dict]:
         """Get all devices"""
         query = "SELECT * FROM devices ORDER BY name"
