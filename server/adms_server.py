@@ -1,9 +1,9 @@
 import socket
 import threading
 import select
+import struct
 from typing import Dict, Optional
 from PyQt5.QtCore import QThread, pyqtSignal
-from . import handlers
 from zkteco.packet import ZKPacket, CMD_PING, CMD_DEVICE_INFO, CMD_ACK, CMD_ERROR
 
 
@@ -283,6 +283,3 @@ class ADMSServer(QThread):
                         print(f"Broadcast to {device_id} failed: {e}")
                         results[device_id] = False
         return results
-
-
-import struct  # For checksum calculation
