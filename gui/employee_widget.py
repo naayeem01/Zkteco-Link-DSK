@@ -1,7 +1,8 @@
 from PyQt5.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QTableWidget,
                              QTableWidgetItem, QHeaderView, QPushButton,
                              QDialog, QFormLayout, QLineEdit, QSpinBox,
-                             QMessageBox, QGroupBox, QTextEdit, QFileDialog)
+                             QMessageBox, QGroupBox, QTextEdit, QFileDialog,
+                             QLabel, QDialogButtonBox)
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QPixmap, QImage
 import io
